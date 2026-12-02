@@ -31,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const BarChartExample: Story = {
   args: { config: CONFIG, children: <></> },
   render: () => (
-    <ChartContainer config={CONFIG} className='h-64 w-[32rem]'>
+    <ChartContainer config={CONFIG} className='h-64 w-lg max-w-full'>
       <BarChart data={DATA} accessibilityLayer>
         <CartesianGrid vertical={false} />
         <XAxis dataKey='month' tickLine={false} axisLine={false} tickFormatter={(value: string) => value.slice(0, 3)} />

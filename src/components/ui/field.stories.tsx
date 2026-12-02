@@ -10,7 +10,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <FieldSet className='w-80'>
+    <FieldSet className='w-80 max-w-full'>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor='name'>Name</FieldLabel>

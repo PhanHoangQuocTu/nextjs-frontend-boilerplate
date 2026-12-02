@@ -15,32 +15,34 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Table className='w-[32rem]'>
-      <TableCaption>A list of recent invoices.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Invoice</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead className='text-right'>Amount</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {INVOICES.map((invoice) => (
-          <TableRow key={invoice.id}>
-            <TableCell className='font-medium'>{invoice.id}</TableCell>
-            <TableCell>{invoice.status}</TableCell>
-            <TableCell>{invoice.method}</TableCell>
-            <TableCell className='text-right'>${invoice.amount}.00</TableCell>
+    <div className='w-lg max-w-full'>
+      <Table className='min-w-lg'>
+        <TableCaption>A list of recent invoices.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Invoice</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Method</TableHead>
+            <TableHead className='text-right'>Amount</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className='text-right'>$750.00</TableCell>
-        </TableRow>
-      </TableFooter>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {INVOICES.map((invoice) => (
+            <TableRow key={invoice.id}>
+              <TableCell className='font-medium'>{invoice.id}</TableCell>
+              <TableCell>{invoice.status}</TableCell>
+              <TableCell>{invoice.method}</TableCell>
+              <TableCell className='text-right'>${invoice.amount}.00</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableCell colSpan={3}>Total</TableCell>
+            <TableCell className='text-right'>$750.00</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+    </div>
   ),
 };

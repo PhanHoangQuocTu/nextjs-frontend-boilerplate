@@ -4,8 +4,10 @@ export const Footer = async () => {
   const { t } = await useTranslationsServer('common');
 
   return (
-    <footer className='border-t py-6 text-center text-muted-foreground text-sm'>
-      © {new Date().getFullYear()} {t('appName')}
+    <footer className='text-muted-foreground border-t py-6 text-center text-sm'>
+      <div className='px-page-gutter container mx-auto wrap-anywhere'>
+        © {new Date().getFullYear()} {t('appName')}
+      </div>
     </footer>
   );
 };

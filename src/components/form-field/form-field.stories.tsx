@@ -33,7 +33,7 @@ export const Playground: Story = {
 
     return (
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(() => undefined)} className='w-96 space-y-4'>
+        <form onSubmit={form.handleSubmit(() => undefined)} className='w-96 max-w-full space-y-4'>
           <TextField control={form.control} name='username' label='Username' placeholder='shadcn' blockSpace />
           <TextAreaField control={form.control} name='bio' label='Bio' description='Optional, up to 120 characters.' />
           <SelectField

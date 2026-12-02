@@ -5,6 +5,11 @@
 
 :root {
   --radius: 0.625rem;
+  --page-gutter: 1rem;
+  --section-space: 1.5rem;
+  --panel-space: 1rem;
+  --control-height: 2.25rem;
+  --touch-size: 2.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -16,7 +21,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.53 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -36,6 +41,27 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-gutter: 1.5rem;
+    --section-space: 2rem;
+    --panel-space: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: 2rem;
+    --section-space: 2.5rem;
+  }
+}
+
+@media (any-pointer: coarse) {
+  :root {
+    --control-height: var(--touch-size);
+  }
 }
 
 .dark {
@@ -75,6 +101,11 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --spacing-page-gutter: var(--page-gutter);
+  --spacing-section: var(--section-space);
+  --spacing-panel: var(--panel-space);
+  --spacing-control: var(--control-height);
+  --spacing-touch: var(--touch-size);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -112,6 +143,13 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@utility viewport-dialog {
+  width: calc(100% - 2 * var(--page-gutter));
+  max-height: calc(100dvh - 2 * var(--page-gutter));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -124,5 +162,34 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+@layer components {
+  @media (any-pointer: coarse) {
+    :where(
+        [data-slot="accordion-trigger"],
+        [data-slot="combobox-item"],
+        [data-slot="command-item"],
+        [data-slot="context-menu-checkbox-item"],
+        [data-slot="context-menu-item"],
+        [data-slot="context-menu-radio-item"],
+        [data-slot="context-menu-sub-trigger"],
+        [data-slot="dropdown-menu-checkbox-item"],
+        [data-slot="dropdown-menu-item"],
+        [data-slot="dropdown-menu-radio-item"],
+        [data-slot="dropdown-menu-sub-trigger"],
+        [data-slot="menubar-checkbox-item"],
+        [data-slot="menubar-item"],
+        [data-slot="menubar-radio-item"],
+        [data-slot="menubar-sub-trigger"],
+        [data-slot="menubar-trigger"],
+        [data-slot="native-select"],
+        [data-slot="navigation-menu-trigger"],
+        [data-slot="select-item"],
+        [data-slot="select-trigger"]
+      ) {
+      min-height: var(--touch-size);
+    }
   }
 }
