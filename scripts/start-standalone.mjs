@@ -32,7 +32,8 @@ if (port !== undefined) {
     throw new Error('Expected a port from 1 to 65535.');
   process.env.PORT = port;
 }
-if (values.hostname !== undefined) process.env.HOSTNAME = values.hostname;
+// Match next start's default even when the shell exports a machine hostname.
+process.env.HOSTNAME = values.hostname ?? '0.0.0.0';
 if (values.keepAliveTimeout !== undefined) {
   if (!/^\d+$/.test(values.keepAliveTimeout) || !Number.isSafeInteger(Number(values.keepAliveTimeout))) {
     throw new Error('Expected a non-negative integer keep-alive timeout.');

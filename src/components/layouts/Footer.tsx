@@ -5,7 +5,9 @@ export const Footer = async () => {
 
   return (
     <footer className='text-muted-foreground border-t py-6 text-center text-sm'>
-      © {new Date().getFullYear()} {t('appName')}
+      <div className='px-page-gutter container mx-auto wrap-anywhere'>
+        © {new Date().getFullYear()} {t('appName')}
+      </div>
     </footer>
   );
 };

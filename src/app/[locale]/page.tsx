@@ -30,8 +30,11 @@ export default async function HomePage() {
 
   return (
     <MainLayout>
-      <FadeIn as='section' className='mx-auto flex max-w-2xl flex-col items-center gap-6 py-16 text-center'>
-        <h1 className='text-4xl font-semibold tracking-tight'>{t('title')}</h1>
+      <FadeIn
+        as='section'
+        className='mx-auto flex max-w-2xl flex-col items-center gap-6 py-10 text-center md:py-14 lg:py-16'
+      >
+        <h1 className='text-3xl font-semibold tracking-tight text-balance md:text-4xl'>{t('title')}</h1>
         <p className='text-muted-foreground'>{t('description')}</p>
         <Button asChild>
           <Link href={ROUTES.HEALTH}>

@@ -8,7 +8,7 @@ const Health = async () => {
   const { t } = await useTranslationsServer('health');
 
   return (
-    <div className='space-y-6'>
+    <div className='space-y-section'>
       <PageHeader title={t('title')} description={t('description')} />
       <HealthStatusCard />
       <ProxyExampleCard />

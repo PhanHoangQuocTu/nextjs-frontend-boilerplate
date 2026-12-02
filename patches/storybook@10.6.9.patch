@@ -1,0 +1,12 @@
+diff --git a/dist/manager/runtime.js b/dist/manager/runtime.js
+index 6a5764015a2099ab94ab544efbd216d73d86ab89..7c9c54a453c4d5eaea577845c6aa7474d66b4d38 100644
+--- a/dist/manager/runtime.js
++++ b/dist/manager/runtime.js
+@@ -13174,6 +13174,7 @@ var ZOOM_LEVELS = [0.25, 0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2, 3, 4, 8], INITIAL
+   return react_default.createElement(
+     PopoverProvider,
+     {
++      ariaLabel: "Preview zoom",
+       padding: "none",
+       onVisibleChange: (isVisible) => {
+         isVisible && requestAnimationFrame(() => inputRef.current?.select());

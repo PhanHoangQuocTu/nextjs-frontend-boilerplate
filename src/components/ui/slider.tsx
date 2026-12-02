@@ -25,7 +25,7 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        'relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
+        'any-pointer-coarse:data-[orientation=horizontal]:min-h-touch any-pointer-coarse:data-[orientation=vertical]:min-w-touch relative flex w-full items-center select-none data-[disabled]:opacity-50 data-[orientation=horizontal]:touch-pan-y data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:touch-pan-x data-[orientation=vertical]:flex-col',
         className
       )}
       {...props}

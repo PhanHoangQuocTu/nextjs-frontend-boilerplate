@@ -9,10 +9,20 @@ A reusable **Next.js 16 frontend boilerplate**: App Router, React 19, TypeScript
 
 ## Agent workflow
 
+Act as a senior engineer responsible for the change from requirements through verification. For UI work, also review hierarchy, accessibility and interaction on the supported viewports. For API or data work, review contracts, validation and failure behavior.
+
 1. Read the relevant code, tests and local instructions. For Next.js changes, check `node_modules/next/dist/docs/` for the installed version before choosing an API or file convention. Use the official documentation for that version if the bundled copy is unavailable.
 2. Establish the scope and acceptance criteria from the request and evidence. If a material requirement is missing or conflicting, ask a focused question and wait before changing that part. This includes backend contracts, authorization, data changes, cache semantics, indexability and deployment behavior. Continue independent work with clear requirements.
 3. For changes across multiple layers, state the plan, affected entry points and how you will verify them. Reuse existing patterns and cover success, invalid input and failure at the affected boundaries.
 4. Run the applicable checks below, read their output and report actual results, warnings and blockers. For development servers, use browser evidence and the Next.js runtime tooling when available. Stop any server you started.
+
+## UI implementation and review
+
+- Read [DESIGN.md](DESIGN.md). Reuse the tokens in `src/styles/globals.css`, the layout utilities and the existing component variants. Use viewport breakpoints for page layout and container queries when a component depends on its slot width.
+- Keep the CSS responsible for layout and input density. Reuse `useMediaQuery` when behavior needs a media query. Use existing shared constants, enums and types when they express the same domain concept. Keep single-use values local.
+- Build from the smallest viewport. Check long translations, keyboard focus, touch input, reduced motion and valid loading, empty, error and disabled states for the affected surface.
+- Verify changed UI in a browser at 320 or 375 CSS px, 768 CSS px and 1440 CSS px. Include landscape for overlays and drag controls. Check both themes and locales where relevant. Use Storybook's viewport presets for isolated components and preserve a resizable story for layout regressions.
+- Inspect rendered fit, controls and console. Verify that only intended regions scroll and that dialogs remain dismissible. Name the tested browser, viewports and states, and report any coverage gaps.
 
 ## Commands
 
@@ -99,7 +109,7 @@ src/proxy.ts        next-intl locale negotiation (Next 16 renamed middleware.ts 
 
 ## shadcn/ui and Storybook
 
-- Add components with `pnpm dlx shadcn@4.23.0 add <name>`. Review the diff before overwriting an existing component, then run `pnpm lint:fix` and `pnpm format:fix`.
+- Add components with `pnpm dlx shadcn@4.23.1 add <name>`. Review the diff before overwriting an existing component, then run `pnpm lint:fix` and `pnpm format:fix`.
 - The CLI may write `from "cn"` imports: change to `@/lib/utils` and make sure no `cn` package lands in `package.json`.
 - `src/components/ui/sonner.tsx` must import `useTheme` from `@/components/providers/ThemeProvider` (first-party provider; `next-themes` was removed on purpose). Re-apply after overwriting.
 - Do not hand-edit `ui/` files for app behaviour; wrap them in `src/components` instead.

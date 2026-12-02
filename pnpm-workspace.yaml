@@ -9,6 +9,12 @@ allowBuilds:
 # Revisit this exception when the Next.js adapter removes the older Vite path resolver.
 allowedDeprecatedVersions:
   tsconfck: "3.1.6"
+
+# The Storybook Manager omits the accessible label on its preview zoom popover.
+# Remove the patch once an upgrade ships the label.
+patchedDependencies:
+  storybook@10.6.9: patches/storybook@10.6.9.patch
+
 peerDependencyRules:
   allowedVersions:
     "tsconfck@3.1.6>typescript": "7.0.2"

@@ -26,12 +26,21 @@ jobs:
 
       - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      - uses: actions/cache@v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'next.config.ts') }}
+          restore-keys: |
+            ${{ runner.os }}-next-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}-
+
+      - run: mkdir -p .next/cache
 
       - run: pnpm verify
 

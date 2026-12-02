@@ -9,7 +9,7 @@ type Story = StoryObj;
 
 export const Default: Story = {
   render: () => (
-    <Accordion type='single' collapsible defaultValue='item-1' className='w-96'>
+    <Accordion type='single' collapsible defaultValue='item-1' className='w-96 max-w-full'>
       <AccordionItem value='item-1'>
         <AccordionTrigger>Is it accessible?</AccordionTrigger>
         <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>

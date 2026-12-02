@@ -10,7 +10,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <div className='w-64'>
+    <div className='w-88 max-w-full px-12'>
       <Carousel>
         <CarouselContent>
           {[1, 2, 3, 4, 5].map((n) => (

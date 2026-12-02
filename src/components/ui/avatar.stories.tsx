@@ -19,7 +19,6 @@ export const Default: Story = {
 export const Fallback: Story = {
   render: () => (
     <Avatar>
-      <AvatarImage src='/broken.png' alt='' />
       <AvatarFallback>FB</AvatarFallback>
     </Avatar>
   ),

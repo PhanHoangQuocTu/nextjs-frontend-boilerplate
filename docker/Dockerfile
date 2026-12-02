@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.14.0
 
 FROM node:${NODE_VERSION}-alpine AS toolchain
 WORKDIR /app
@@ -9,6 +9,7 @@ RUN npm install --global --ignore-scripts --no-audit --no-fund --no-update-notif
 # ---- deps: install with a cached pnpm store ---------------------------------
 FROM toolchain AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches/ ./patches/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     HUSKY=0 pnpm install --frozen-lockfile --store-dir=/pnpm/store
 

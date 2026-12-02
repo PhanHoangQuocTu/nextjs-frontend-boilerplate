@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <ContextMenu>
-      <ContextMenuTrigger className='flex h-36 w-72 items-center justify-center rounded-md border border-dashed text-sm'>
+      <ContextMenuTrigger className='flex h-36 w-72 max-w-full items-center justify-center rounded-md border border-dashed text-sm'>
         Right click here
       </ContextMenuTrigger>
       <ContextMenuContent className='w-52'>

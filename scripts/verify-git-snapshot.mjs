@@ -35,8 +35,10 @@ function verifySnapshot(commit) {
     // Git expects forward slashes in checkout-index prefixes on Windows too.
     git(['checkout-index', '--all', `--prefix=${workingTree.split(sep).join('/')}/`], { env: indexEnv });
     console.log(`Verifying ${commit ?? 'staged files'} in an isolated checkout.`);
+    const { scripts } = JSON.parse(readFileSync(join(workingTree, 'package.json'), 'utf8'));
+    const checks = commit && !scripts?.verify ? ['check', 'format:check', 'build'] : ['verify'];
     pnpm(['install', '--frozen-lockfile', '--prefer-offline'], workingTree);
-    pnpm(['verify'], workingTree);
+    for (const check of checks) pnpm(['run', check], workingTree);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

@@ -214,6 +214,8 @@ Values are parsed in `src/constants/env.ts`: the environment name is validated, 
 
 ## Storybook
 
+See [DESIGN.md](DESIGN.md) for the responsive layout, sizing tokens and verification matrix.
+
 `pnpm storybook` serves every shadcn component plus the app's own components (form fields, layouts, common, utilities). The toolbar switches **theme** (light and dark) and **locale** (en and vi). Providers for i18n, React Query and tooltips are applied globally in `.storybook/preview.tsx`.
 
 Add a story next to the component as `Name.stories.tsx`. Server Components (async) cannot render in Storybook; split a presentational view out of them (see `LanguageSwitcherView`).
@@ -223,7 +225,7 @@ Add a story next to the component as `Name.stories.tsx`. Server Components (asyn
 All components are in `src/components/ui`. Add or refresh one with:
 
 ```bash
-pnpm dlx shadcn@4.23.0 add <component>
+pnpm dlx shadcn@4.23.1 add <component>
 ```
 
 If the CLI writes `from "cn"` imports, change them to `@/lib/utils`. Biome rules are relaxed for that folder only (`biome.json` overrides).
@@ -243,7 +245,7 @@ docker compose up --build        # app behind nginx on http://localhost:8080
 ## CI
 
 - **GitHub Actions** (`.github/workflows/ci.yml`): lint, format, type-check, tests with coverage, build, Storybook build, Docker build.
-- **GitLab CI** (`.gitlab-ci.yml`): the same quality checks plus rootless BuildKit to publish images from the default branch and tags.
+- **GitLab CI** (`.gitlab-ci.yml`): the same quality checks plus rootless BuildKit to publish images from the default branch and release tags. The default branch updates the `latest` image tag.
 
 ## Dependency policy
 

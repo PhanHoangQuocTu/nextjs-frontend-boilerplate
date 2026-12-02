@@ -11,7 +11,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Item variant='outline' className='w-96'>
+    <Item variant='outline' className='w-96 max-w-full'>
       <ItemMedia variant='icon'>
         <ShieldCheckIcon />
       </ItemMedia>
